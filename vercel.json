@@ -2,18 +2,14 @@
   "version": 2,
   "builds": [
     {
+      "src": "server/index.js",
+      "use": "@vercel/node"
+    },
+    {
       "src": "client/package.json",
       "use": "@vercel/static-build",
       "config": {
         "distDir": "build"
-      }
-    },
-    {
-      "src": "server/index.js",
-      "use": "@vercel/node",
-      "config": {
-        "maxLambdaSize": "15mb",
-        "includeFiles": ["node_modules/**", "server/**"]
       }
     }
   ],
@@ -25,9 +21,10 @@
     {
       "src": "/(.*)",
       "dest": "/client/build/index.html"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/server/index.js"
     }
-  ],
-  "env": {
-    "NODE_ENV": "production"
-  }
+  ]
 }
